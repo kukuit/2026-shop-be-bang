@@ -3,12 +3,14 @@
 export default function SubmitExamDialog({
   answeredCount,
   submitting,
+  cancelDisabled = false,
   error,
   onCancel,
   onSubmit,
 }: {
   answeredCount: number
   submitting: boolean
+  cancelDisabled?: boolean
   error?: string | null
   onCancel(): void
   onSubmit(): void
@@ -23,7 +25,7 @@ export default function SubmitExamDialog({
         </p>
         {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{error}</p>}
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          <button type="button" disabled={submitting} onClick={onCancel} className="min-h-11 rounded-full border-2 border-[#d8cecc] px-5 py-2 font-semibold text-[#6f6664] hover:bg-[#faf8f7] disabled:opacity-60">Làm tiếp</button>
+          <button type="button" disabled={submitting || cancelDisabled} onClick={onCancel} className="min-h-11 rounded-full border-2 border-[#d8cecc] px-5 py-2 font-semibold text-[#6f6664] hover:bg-[#faf8f7] disabled:opacity-60">Làm tiếp</button>
           <button type="button" disabled={submitting} onClick={onSubmit} className="min-h-11 rounded-full bg-[#c72029] px-5 py-2 font-bold text-white hover:bg-[#ad1922] disabled:opacity-60">{submitting ? 'ĐANG NỘP…' : 'Nộp bài'}</button>
         </div>
       </section>

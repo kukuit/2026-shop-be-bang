@@ -45,7 +45,7 @@ function isPrivateIp(hostname: string) {
 function isSensitivePath(pathname: string) {
   let decoded: string
   try { decoded = decodeURIComponent(pathname).toLowerCase() } catch { return true }
-  return /^\/(?:admin|api)(?:\/|$)/.test(decoded)
+  return /^\/(?:admin|api|farm)(?:\/|$)/.test(decoded)
 }
 
 function normalizeSiteOrigin(siteOrigin: string) {

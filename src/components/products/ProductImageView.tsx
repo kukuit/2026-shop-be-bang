@@ -14,9 +14,7 @@ export default function ProductImageView({ src, alt, sizes, className = '', vari
   const fixedSize = pixelSizes.length ? Math.max(...pixelSizes) : null
   const imageTransform = variant === 'thumbnail'
     ? { cropMode: 'fill' as const, aspectRatio: 1, gravity: 'auto' }
-    : variant === 'card'
-      ? { cropMode: 'fill' as const, aspectRatio: 4 / 3, gravity: 'auto' }
-      : { cropMode: 'fit' as const }
+    : { cropMode: 'fit' as const }
   const commonProps = {
     src: imageSrc,
     alt,

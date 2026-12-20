@@ -58,7 +58,7 @@ export default function ProductCard({ product }: { product: PublicProduct }) {
           <div className="relative aspect-square overflow-hidden bg-[#fff8f5]">
             {product.comboImageFallback && comboImages.length
               ? <ComboImageCollage images={comboImages} className="absolute inset-0 transition-transform duration-300 hover:scale-[1.03]" />
-              : <ProductImageView src={product.thumbnail} publicId={thumbnailImage?.publicId} variant="card" alt={product.name} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px" className="object-cover transition-transform duration-300 hover:scale-[1.03]" />}
+              : <ProductImageView src={product.thumbnail} publicId={thumbnailImage?.publicId} variant="card" alt={product.name} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px" className="object-contain transition-transform duration-300 hover:scale-[1.03]" />}
             {product.isNewArrival && <span className={`absolute left-3 rounded-full bg-pink-500 px-3 py-1 text-xs font-semibold text-white ${product.type === 'COMBO' ? 'top-12' : 'top-3'}`}>Mới về</span>}
             {product.type === 'COMBO' && <span className="absolute left-3 top-3 rounded-full bg-violet-600 px-3 py-1 text-xs font-bold text-white">COMBO</span>}
             {summary.hasActiveSale && <span className="absolute right-3 top-3 rounded-full bg-rose-500 px-3 py-1 text-xs font-semibold text-white">{discountPercent ? `-${discountPercent}%` : 'Giá ưu đãi'}</span>}

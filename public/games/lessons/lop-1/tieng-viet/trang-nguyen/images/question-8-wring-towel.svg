@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title">
+  <title id="title">Hai bàn tay vắt chiếc khăn trên chậu nước</title>
+  <rect width="640" height="300" fill="#fff"/>
+  <path d="M0 0h126l87 83-28 45-85-53H0zm640 0H514l-87 83 28 45 85-53h100z" fill="#f6b28d" stroke="#49372e" stroke-width="4"/>
+  <path d="M85 81c15-14 33-9 45 5l47 44 36-26c15-11 31 8 19 21l-45 48c-9 10-25 11-36 4l-54-34-42-19c-18-8-15-29 3-35z" fill="#f4b18b" stroke="#49372e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M555 81c-15-14-33-9-45 5l-47 44-36-26c-15-11-31 8-19 21l45 48c9 10 25 11 36 4l54-34 42-19c18-8 15-29-3-35z" fill="#f4b18b" stroke="#49372e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M205 102c47-27 67-30 108-12 40-18 64-15 117 10l-30 104c-26 26-58 27-87 8-29 19-61 18-87-8z" fill="#76c6f3" stroke="#29485b" stroke-width="5"/>
+  <path d="M218 113c54 23 95 26 184 1M207 137c61 26 126 31 204 3M211 164c64 23 122 29 190 5M226 190c51 17 98 20 151 5" fill="none" stroke="#f4fbff" stroke-width="12"/>
+  <path d="M233 105c13-12 24-12 34-4l27 20-14 20-42-8c-18-4-20-17-5-28zm172 0c-13-12-24-12-34-4l-27 20 14 20 42-8c18-4 20-17 5-28z" fill="#f4b18b" stroke="#49372e" stroke-width="4"/>
+  <path d="M178 203c-3 12 3 18 9 8m-20 15c-3 12 3 18 9 8m287-31c-3 12 3 18 9 8m-20 15c-3 12 3 18 9 8" fill="none" stroke="#35a8e9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M123 220c38-20 108-30 197-30s159 10 197 30l-15 39c-11 28-81 42-182 42S149 287 138 259z" fill="#79c953" stroke="#3f7034" stroke-width="5"/>
+  <ellipse cx="320" cy="220" rx="197" ry="30" fill="#e8f7ff" stroke="#3f7034" stroke-width="5"/>
+  <ellipse cx="320" cy="221" rx="167" ry="18" fill="#65c6ed"/>
+  <path d="M232 220c26 8 52 8 78 0m22 0c26 8 52 8 78 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>

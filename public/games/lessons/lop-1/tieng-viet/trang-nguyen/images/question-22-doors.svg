@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" role="img" aria-labelledby="title">
+  <title id="title">Bốn cánh cửa có ngôi sao, trái tim, chiếc lá và bông hoa; cửa gắn chiếc lá hé mở</title>
+  <rect width="700" height="300" fill="#fff"/>
+  <g stroke="#71451e" stroke-width="5" stroke-linejoin="round">
+    <g transform="translate(16 20)"><rect x="10" y="5" width="144" height="252" rx="3" fill="#c7752c"/><rect x="25" y="21" width="114" height="220" fill="#e99a3d"/><circle cx="124" cy="133" r="6" fill="#f5d452"/></g>
+    <g transform="translate(184 20)"><rect x="10" y="5" width="144" height="252" rx="3" fill="#c7752c"/><rect x="25" y="21" width="114" height="220" fill="#e99a3d"/><circle cx="124" cy="133" r="6" fill="#f5d452"/></g>
+    <g transform="translate(352 20)"><rect x="10" y="5" width="144" height="252" rx="3" fill="#c7752c"/><path d="M34 23 143 12v216L34 240z" fill="#000"/><path d="m33 24 79-11v217l-79 10z" fill="#f1a445"/><circle cx="108" cy="133" r="6" fill="#f5d452"/></g>
+    <g transform="translate(520 20)"><rect x="10" y="5" width="144" height="252" rx="3" fill="#c7752c"/><rect x="25" y="21" width="114" height="220" fill="#e99a3d"/><circle cx="124" cy="133" r="6" fill="#f5d452"/></g>
+  </g>
+  <path d="m99 68 9 22 24 1-19 14 7 23-21-13-20 13 7-23-19-14 24-1z" fill="#ffea50" stroke="#70491a" stroke-width="4"/>
+  <path d="M260 72c-19-20-48 3 0 48 48-45 19-68 0-48z" fill="#f0444c" stroke="#813136" stroke-width="4"/>
+  <path d="M423 90c18-28 39-29 57-19-7 25-22 43-53 43m1-2c5-17 13-29 28-37" fill="#58bf55" stroke="#286a36" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(596 95)"><path d="M0-20c21-31 43-6 23 11 34-14 40 18 4 19 25 24-1 42-20 16-3 36-33 26-24-7-27 24-47-4-12-22-34-8-24-40 7-22z" fill="#ef78c8" stroke="#8d4780" stroke-width="4"/><circle r="11" fill="#ffe56a" stroke="#8d6d36" stroke-width="4"/></g>
+</svg>

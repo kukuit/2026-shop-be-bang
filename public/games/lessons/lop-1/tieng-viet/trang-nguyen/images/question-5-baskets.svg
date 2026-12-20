@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" role="img" aria-labelledby="title desc">
+  <title id="title">Hai chiếc giỏ và chìa khóa</title>
+  <desc id="desc">Một chiếc giỏ có quai dài ở bên trái và một chiếc giỏ có nắp ở bên phải. Chìa khóa nằm trong giỏ có nắp.</desc>
+  <defs>
+    <pattern id="weave" width="30" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 4h30M0 13h30" stroke="#a45c1d" stroke-width="3"/>
+      <path d="M7 0v18M22 0v18" stroke="#d18a3c" stroke-width="3"/>
+      <path d="M0 8h30" stroke="#efbd6c" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="chestWeave" width="28" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 4h28M0 13h28" stroke="#a34917" stroke-width="3"/>
+      <path d="M7 0v18M21 0v18" stroke="#db8a39" stroke-width="3"/>
+      <path d="M0 8h28" stroke="#f0b85f" stroke-width="1.5"/>
+    </pattern>
+    <clipPath id="basketBody">
+      <path d="M74 155h190l-19 105H94z"/>
+    </clipPath>
+    <clipPath id="chestBody">
+      <path d="M358 151h221v106H358z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Long-handled woven basket -->
+  <path d="M91 162C48 9 286 9 246 162" fill="none" stroke="#6f3a18" stroke-width="14" stroke-linecap="round"/>
+  <path d="M92 160C58 25 276 25 245 160" fill="none" stroke="#e9a944" stroke-width="7" stroke-linecap="round"/>
+  <path d="M74 155h190l-19 105H94z" fill="url(#weave)" stroke="#713b18" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="169" cy="157" rx="98" ry="19" fill="#db9943" stroke="#713b18" stroke-width="5"/>
+  <ellipse cx="169" cy="157" rx="84" ry="10" fill="#f0c16f" stroke="#9c571c" stroke-width="3"/>
+  <g clip-path="url(#basketBody)" fill="none" stroke="#713b18" stroke-width="2" opacity=".7">
+    <path d="M89 177h160M86 198h164M91 221h157M94 243h151"/>
+    <path d="M111 158v105M137 154v109M164 151v112M191 153v110M219 158v105"/>
+  </g>
+  <path d="M85 172h170" stroke="#f2c16a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Open-lid woven basket -->
+  <path d="M365 126l28-42 150-32 35 39-28 49z" fill="url(#chestWeave)" stroke="#703817" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M378 119l24-28 127-27 31 28-24 25z" fill="#e7a64d" stroke="#713b18" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#8a451a" stroke-width="3" opacity=".8">
+    <path d="M389 105l165-34M398 115l166-35M409 91l17 28M438 85l17 28M468 79l17 28M498 73l17 28M528 68l17 28"/>
+  </g>
+  <path d="M358 143h221v114H358z" fill="url(#chestWeave)" stroke="#713b18" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M358 145h221v21H358z" fill="#f0b95d" stroke="#713b18" stroke-width="5"/>
+  <path d="M369 155h199" stroke="#fff0b7" stroke-width="3" opacity=".8"/>
+  <g clip-path="url(#chestBody)" fill="none" stroke="#713b18" stroke-width="2" opacity=".7">
+    <path d="M359 185h219M359 207h219M359 231h219"/>
+    <path d="M388 151v108M416 151v108M444 151v108M472 151v108M500 151v108M528 151v108M556 151v108"/>
+  </g>
+
+  <!-- Key resting inside the covered basket -->
+  <g transform="translate(525 113) rotate(-24)" stroke="#8f5700" stroke-width="5" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="19" fill="#ffd64f"/>
+    <circle cx="0" cy="0" r="8" fill="#fff5cb" stroke-width="4"/>
+    <path d="M-2 17l-4 76h14l1-20h13V56H9l1-21" fill="#f8c533"/>
+    <path d="M-4 86h22" fill="none" stroke="#ffe98d" stroke-width="3"/>
+  </g>
+</svg>

@@ -8,6 +8,7 @@ import ChatWidget from '@/components/ChatWidget'
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
+  if (pathname === '/farm' || pathname.startsWith('/farm/')) return <>{children}</>
   if (pathname === '/demo/aqua' || pathname.startsWith('/demo/aqua/') || pathname === '/demo/ai-task' || pathname.startsWith('/demo/ai-task/')) return <>{children}</>
   // Giữ chat ở landing/chọn lớp và khu phụ huynh; ẩn trên world, map, mission và gameplay.
   const isGameRoute = pathname === '/game' || pathname.startsWith('/game/')

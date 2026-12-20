@@ -1,0 +1,174 @@
+openapi: 3.1.0
+info:
+  title: Shop Bé Băng Farm API
+  version: 1.0.0
+  description: >-
+    API nội bộ cho workspace farm đã xác thực. Dùng cookie phiên hiện hữu;
+    mọi mutation cần requestId UUID và kiểm tra same-origin.
+servers:
+  - url: /api/farm
+security:
+  - sessionCookie: []
+paths:
+  /overview:
+    get:
+      operationId: getFarmOverview
+      parameters:
+        - $ref: '#/components/parameters/gardenId'
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /reports:
+    get:
+      operationId: getFarmReport
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - $ref: '#/components/parameters/gardenId'
+        - { name: seasonId, in: query, schema: { type: string } }
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+  /inventory/summary:
+    get:
+      operationId: getInventorySummary
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+  /inventory/adjustments:
+    post:
+      operationId: adjustInventory
+      requestBody: { $ref: '#/components/requestBodies/Json' }
+      responses:
+        '201': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /{resource}:
+    parameters:
+      - $ref: '#/components/parameters/resource'
+    get:
+      operationId: listFarmRecords
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 20 } }
+        - { name: cursor, in: query, schema: { type: string } }
+        - $ref: '#/components/parameters/gardenId'
+        - { name: seasonId, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: createFarmRecordOrWorkflow
+      description: >-
+        Creates simple catalog/task records or the resource-specific workflow
+        (careLogs, purchases, seasons, laborEntries, expenses, harvests, sales,
+        payments, members). The body is Zod validated and rejects client totals.
+      requestBody: { $ref: '#/components/requestBodies/Json' }
+      responses:
+        '201': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /{resource}/{id}:
+    parameters:
+      - $ref: '#/components/parameters/resource'
+      - $ref: '#/components/parameters/id'
+    get:
+      operationId: getFarmRecord
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '404': { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: patchEditableFarmFields
+      description: Only allowlisted non-ledger fields can be edited; expectedVersion is required.
+      requestBody: { $ref: '#/components/requestBodies/Json' }
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: deleteEmptyGarden
+      description: Only gardens with no linked records may be hard deleted.
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '409': { $ref: '#/components/responses/Error' }
+  /{resource}/{id}/{action}:
+    parameters:
+      - $ref: '#/components/parameters/resource'
+      - $ref: '#/components/parameters/id'
+      - { name: action, in: path, required: true, schema: { type: string, enum: [complete, reschedule, cancel, post, archive, restore, close, reopen, reverse] } }
+    post:
+      operationId: executeFarmWorkflow
+      description: >-
+        Supported pairs include tasks/complete|reschedule|cancel,
+        careLogs/cancel, purchases/post|cancel, sales/cancel,
+        seasons/close|reopen, payments/reverse, and gardens|supplies/archive|restore.
+      requestBody: { $ref: '#/components/requestBodies/Json' }
+      responses:
+        '200': { $ref: '#/components/responses/Json' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: be_bang_access
+  parameters:
+    resource:
+      name: resource
+      in: path
+      required: true
+      schema:
+        type: string
+        enum: [gardens, tasks, careLogs, supplies, suppliers, purchases, stockLots, stockMovements, seasons, workers, laborEntries, expenses, harvests, buyers, sales, payments, members]
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,128}$' }
+    gardenId:
+      name: gardenId
+      in: query
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,128}$' }
+  requestBodies:
+    Json:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              requestId: { type: string, format: uuid }
+            required: [requestId]
+            description: Resource fields are validated by the corresponding strict Zod schema.
+  responses:
+    Json:
+      description: Private JSON response. Response envelope depends on the operation.
+      headers:
+        Cache-Control:
+          schema: { type: string, example: 'private, no-store, max-age=0' }
+      content:
+        application/json:
+          schema: { type: object }
+    Error:
+      description: Stable application error with Vietnamese user message.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, message]
+            properties:
+              code: { type: string }
+              message: { type: string }
+              field: { type: string }
+              details: { type: object }
+
