@@ -138,30 +138,6 @@ export default function ChatWidget() {
   }, [messages, showLeadForm, progressPending, user?.id])
 
   useEffect(() => {
-    if (context === 'game') return
-    const sessionKey = `be-bang-${context}-chat-auto-opened`
-    if (sessionStorage.getItem(sessionKey)) return
-    let scrolled = false
-    let elapsed = false
-
-    const maybeOpen = () => {
-      if (!scrolled || !elapsed) return
-      sessionStorage.setItem(sessionKey, '1')
-      setIsOpen(true)
-      window.removeEventListener('scroll', checkScroll)
-    }
-    const checkScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      scrolled = max <= 0 || window.scrollY / max >= 0.25
-      maybeOpen()
-    }
-    const timer = window.setTimeout(() => { elapsed = true; maybeOpen() }, 15_000)
-    window.addEventListener('scroll', checkScroll, { passive: true })
-    checkScroll()
-    return () => { window.clearTimeout(timer); window.removeEventListener('scroll', checkScroll) }
-  }, [context])
-
-  useEffect(() => {
     setShowCappyPrompt(false)
     if (cappyPromptPath.current !== pathname) {
       cappyPromptPath.current = pathname

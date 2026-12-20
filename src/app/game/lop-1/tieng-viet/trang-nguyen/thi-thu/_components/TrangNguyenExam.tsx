@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Grid2X2, LoaderCircle, X } from 'lucide-react'
 import { isQuestionAnswered } from '../_exam/answer-utils'
 import { MOCK_EXAM_DURATION_SECONDS, MOCK_EXAM_ID, MOCK_EXAM_VERSION } from '../_exam/config'
@@ -464,6 +465,9 @@ export default function TrangNguyenExam({ attemptId }: { attemptId?: string }) {
             </section> : <section className={styles.startPreview}>
               <h1>Thi thử Trạng Nguyên Tiếng Việt lớp 1</h1>
               <p>Bài thi gồm 30 câu hỏi. Bé có 30 phút để hoàn thành bài thi.</p>
+              <Link href="/game/lop-1/tieng-viet/trang-nguyen/thi-huong" className="mt-2 inline-flex min-h-10 items-center justify-center rounded-full border border-[#c72029] px-5 font-semibold text-[#a51e27] transition hover:bg-[#fff7f7]">
+                Luyện 30 câu theo nhóm
+              </Link>
               {actionError && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{actionError}</p>}
               <button
                 type="button"

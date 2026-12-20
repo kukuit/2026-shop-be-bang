@@ -714,7 +714,14 @@ export default function ProductForm({ product, initialType = 'SIMPLE' }: { produ
         </div> : <p className="mt-4 rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700">Loại: {productType === 'COMBO' ? 'Combo sản phẩm' : 'Sản phẩm thường'}</p>}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <Field label="Tên sản phẩm *"><input required maxLength={160} value={fields.name} onChange={event => { const name = event.target.value; setField('name', name); if (!slugEdited) setField('slug', slugify(name)) }} className="input" /></Field>
-          <Field label="Slug *"><input required maxLength={180} value={fields.slug} onChange={event => { setSlugEdited(true); setField('slug', slugify(event.target.value)) }} className="input" /><span className="mt-1 block text-xs text-slate-400">Đường dẫn: /products/{fields.slug || 'ten-san-pham'}</span></Field>
+          <div>
+            <label htmlFor="product-slug" className="mb-1.5 block text-sm font-bold text-slate-700">Slug *</label>
+            <div className="flex gap-2">
+              <input id="product-slug" required maxLength={180} value={fields.slug} onChange={event => { setSlugEdited(true); setField('slug', slugify(event.target.value)) }} className="input min-w-0 flex-1" />
+              <button type="button" disabled={!slugify(fields.name)} onClick={() => { setSlugEdited(true); setField('slug', slugify(fields.name)) }} title="Tạo slug từ tên sản phẩm" className="shrink-0 rounded-xl border border-pink-200 bg-pink-50 px-3 text-sm font-bold text-pink-700 transition hover:bg-pink-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 disabled:cursor-not-allowed disabled:opacity-50">Tạo slug</button>
+            </div>
+            <span className="mt-1 block text-xs text-slate-400">Đường dẫn: /products/{fields.slug || 'ten-san-pham'}</span>
+          </div>
           <Field label="Danh mục *"><select required value={fields.categoryId} onChange={event => setField('categoryId', event.target.value)} className="input"><option value="">Chọn danh mục</option>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select>{categoryError && <span className="mt-1 block text-xs text-rose-600">{categoryError}</span>}{!categories.length && !categoryError && <Link href="/admin/product-categories" className="mt-1 inline-block text-xs font-semibold text-pink-600">Tạo danh mục trước</Link>}</Field>
           <Field label="Mô tả ngắn"><input maxLength={500} value={fields.shortDescription} onChange={event => setField('shortDescription', event.target.value)} className="input" /></Field>
           <div className="sm:col-span-2"><Field label="Mô tả chi tiết"><textarea maxLength={10000} rows={5} value={fields.description} onChange={event => setField('description', event.target.value)} className="input min-h-32 resize-y" /></Field></div>

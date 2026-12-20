@@ -6,6 +6,10 @@ import { generateMockTrangNguyenExam, sanitizeGeneratedExam } from '@/app/game/l
 import { gradeTrangNguyenAttempt } from '@/app/game/lop-1/tieng-viet/trang-nguyen/thi-thu/_lib/exam-grading.server'
 import type { ExamAnswers, ExamAttempt, ExamAttemptStatus } from '@/app/game/lop-1/tieng-viet/trang-nguyen/thi-thu/_exam/types'
 import type { SubmittedTrangNguyenAttempt } from '@/app/game/lop-1/tieng-viet/trang-nguyen/thi-thu/_lib/local-attempt'
+import {
+  THI_HUONG_EXAM_KEY,
+  type ThiHuongCompletedAttempt,
+} from '@/app/game/lop-1/tieng-viet/trang-nguyen/thi-huong/_exam/attempt-types'
 
 const durationSeconds = MOCK_EXAM_DURATION_SECONDS
 const attemptCollection = (userId: string) => getAdminDb()
@@ -16,6 +20,10 @@ const attemptCollection = (userId: string) => getAdminDb()
 const submittedAttemptCollection = () => getAdminDb()
   .collection('shopbebangcom').doc('exam')
   .collection('trang_nguyen_submitted_attempts')
+
+const submittedThiHuongAttemptCollection = () => getAdminDb()
+  .collection('shopbebangcom').doc('exam')
+  .collection('trang_nguyen_thi_huong_attempts')
 
 function jsonSafe<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
@@ -37,6 +45,74 @@ function mapSubmittedAttempt(data: FirebaseFirestore.DocumentData): SubmittedTra
     unansweredCount: Number(data.unansweredCount ?? 0),
     questions: Array.isArray(data.questions) ? data.questions : [],
   }
+}
+
+function mapSubmittedThiHuongAttempt(data: FirebaseFirestore.DocumentData): ThiHuongCompletedAttempt {
+  const timestampToIso = (value: unknown) => new Date(timestampMillis(value)).toISOString()
+  return {
+    id: String(data.id),
+    status: data.status === 'EXPIRED' ? 'EXPIRED' : 'SUBMITTED',
+    examKey: THI_HUONG_EXAM_KEY,
+    startedAt: timestampToIso(data.startedAt),
+    submittedAt: timestampToIso(data.submittedAt),
+    durationSeconds: Number(data.durationSeconds ?? 1800),
+    elapsedSeconds: Number(data.elapsedSeconds ?? 0),
+    totalQuestions: Number(data.totalQuestions ?? 30),
+    score: Number(data.score ?? 0),
+    correctCount: Number(data.correctCount ?? 0),
+    wrongCount: Number(data.wrongCount ?? 0),
+    unansweredCount: Number(data.unansweredCount ?? 0),
+    answers: data.answers && typeof data.answers === 'object' ? data.answers : {},
+    grades: data.grades && typeof data.grades === 'object' ? data.grades : {},
+  }
+}
+
+export async function getSubmittedThiHuongAttempt(attemptId: string) {
+  const snapshot = await submittedThiHuongAttemptCollection().doc(attemptId).get()
+  if (!snapshot.exists) return null
+  return mapSubmittedThiHuongAttempt({ ...snapshot.data(), id: snapshot.id })
+}
+
+export async function getRecentSubmittedThiHuongAttempts(userId: string, limit = 100) {
+  const snapshot = await submittedThiHuongAttemptCollection().where('userId', '==', userId).limit(limit).get()
+  return snapshot.docs
+    .map(document => mapSubmittedThiHuongAttempt({ ...document.data(), id: document.id }))
+    .sort((left, right) => Date.parse(right.submittedAt) - Date.parse(left.submittedAt))
+}
+
+export async function saveSubmittedThiHuongAttempt(
+  attempt: ThiHuongCompletedAttempt,
+  userId: string | null,
+) {
+  const ref = submittedThiHuongAttemptCollection().doc(attempt.id)
+  return getAdminDb().runTransaction(async transaction => {
+    const existing = await transaction.get(ref)
+    if (existing.exists) return mapSubmittedThiHuongAttempt({ ...existing.data(), id: existing.id })
+
+    const now = Date.now()
+    const startedAt = new Date(attempt.startedAt)
+    const submittedAt = new Date(now)
+    const elapsedSeconds = Math.max(0, Math.min(
+      attempt.durationSeconds,
+      Math.floor((now - startedAt.getTime()) / 1000),
+    ))
+    const completed: ThiHuongCompletedAttempt = {
+      ...attempt,
+      status: now - startedAt.getTime() >= attempt.durationSeconds * 1000 ? 'EXPIRED' : 'SUBMITTED',
+      submittedAt: submittedAt.toISOString(),
+      elapsedSeconds,
+    }
+    transaction.create(ref, {
+      ...completed,
+      answers: jsonSafe(completed.answers),
+      grades: jsonSafe(completed.grades),
+      userId,
+      startedAt: Timestamp.fromDate(startedAt),
+      submittedAt: Timestamp.fromDate(submittedAt),
+      createdAt: FieldValue.serverTimestamp(),
+    })
+    return completed
+  })
 }
 
 export async function getSubmittedTrangNguyenAttempt(attemptId: string) {

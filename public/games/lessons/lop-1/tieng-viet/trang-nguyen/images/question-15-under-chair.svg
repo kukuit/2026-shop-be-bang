@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title">
+  <title id="title">Ghế có quả bóng trên mặt ghế, con mèo ở dưới và đôi dép bên cạnh</title>
+  <rect width="560" height="340" fill="#fff"/>
+  <path d="M78 310h410" stroke="#bbb" stroke-width="4"/>
+  <g stroke="#6d3914" stroke-width="7" stroke-linejoin="round">
+    <path d="M177 67q91-31 186 0v45H177z" fill="#efa53e"/>
+    <path d="M183 120h171l19 28-11 23H174l-9-22z" fill="#f3b94e"/>
+    <path d="m181 166-12 139h27l22-128m126-11 14 139h-28l-18-128" fill="#d8872e"/>
+    <path d="M184 73v37m28-38v39m117-39v39" fill="none" stroke="#784116" stroke-width="5"/>
+  </g>
+  <circle cx="269" cy="139" r="37" fill="#fff" stroke="#20252b" stroke-width="5"/>
+  <path d="m269 116 14 10-5 17h-18l-5-17zm-29 14 15 1 5 17-13 9-12-11zm56 0-14 1-5 17 13 9 12-11zm-37 26 10-7 10 7-4 14h-12z" fill="#252b32"/>
+  <g transform="translate(204 226)">
+    <path d="M4 56c0-31 19-54 50-54s52 23 52 54c-18 22-81 23-102 0z" fill="#fff" stroke="#4c413c" stroke-width="5"/>
+    <path d="M14 48q17-12 35 0m18 0q16-12 31 0" fill="none" stroke="#4c413c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M31 24q8-9 16 0m22 0q8-9 16 0" fill="#f4a7a2" stroke="#4c413c" stroke-width="3"/>
+    <path d="M53 44q7 6 14 0" fill="none" stroke="#4c413c" stroke-width="3"/>
+    <path d="M1 28-11 17m117 11 13-12M16 62 5 73m92-11 12 11" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <g fill="#42a9e9" stroke="#22638c" stroke-width="4">
+    <path d="M390 296q7-41 42-43 32 9 39 43-37 22-81 0z"/><path d="M458 296q7-41 42-43 32 9 39 43-37 22-81 0z"/>
+  </g>
+  <path d="M418 270q18 0 25 18m42-18q18 0 25 18" fill="none" stroke="#ffe66f" stroke-width="8" stroke-linecap="round"/>
+</svg>

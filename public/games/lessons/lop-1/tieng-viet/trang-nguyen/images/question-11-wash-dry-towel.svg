@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" role="img" aria-labelledby="title">
+  <title id="title">Ba bước giặt khăn: khăn gấp, giặt khăn, phơi khăn</title>
+  <rect width="660" height="250" fill="#fff"/>
+  <g stroke="#333" stroke-width="3">
+    <rect x="8" y="8" width="204" height="220" fill="#fff"/><rect x="228" y="8" width="204" height="220" fill="#fff"/><rect x="448" y="8" width="204" height="220" fill="#fff"/>
+  </g>
+  <g transform="translate(27 73) rotate(-5 82 55)" stroke="#315777" stroke-width="4" stroke-linejoin="round">
+    <path d="M7 24 32 0h133l-21 31z" fill="#3295dc"/><path d="M7 24h137v76H7z" fill="#2789d0"/><path d="m32 0 16 23h31L64 0m34 0 16 23h31L131 0" fill="#f8fdff"/><path d="M7 44h137v17H7zm0 35h137v16H7z" fill="#f8fdff"/>
+  </g>
+  <g transform="translate(245 30)">
+    <path d="M15 113h170l-16 73c-6 23-132 23-138 0z" fill="#6ac7ed" stroke="#39758b" stroke-width="4"/><ellipse cx="100" cy="113" rx="85" ry="18" fill="#eafaff" stroke="#39758b" stroke-width="4"/><ellipse cx="100" cy="114" rx="68" ry="10" fill="#8eddf6"/>
+    <path d="M47 54c24-18 49-17 65 0 21-18 41-12 53 4l-15 52c-24 13-43 12-57-4-14 16-34 17-56 4z" fill="#68b7e8" stroke="#315777" stroke-width="4"/>
+    <path d="M48 68c29 15 69 17 115 4m-122 14c37 17 73 18 117 8" fill="none" stroke="#fff" stroke-width="8"/>
+    <path d="M59 8 38 53m112-45 20 46" stroke="#f5bd49" stroke-width="20" stroke-linecap="round"/><path d="M59 8 38 53m112-45 20 46" stroke="#f5cda2" stroke-width="11" stroke-linecap="round"/>
+    <path d="M52 44c-12 8-8 21 5 22l23-4 8-15m57-2c12 8 8 21-5 22l-23-4-8-15" fill="#f5cda2" stroke="#76533d" stroke-width="3"/>
+  </g>
+  <g transform="translate(458 24)" stroke="#394d61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 22h164" stroke="#7c522c"/><path d="M47 24v20m109-20v20" stroke="#7c522c"/><path d="M75 33c-15 7-20 23-17 42l4 41h97V60c0-14-11-24-24-24z" fill="#f4c092"/>
+    <path d="M82 59c18-13 43-13 61 0v84H82z" fill="#46a3dd" stroke="#315777"/>
+    <path d="M82 77h61v14H82zm0 32h61v14H82z" fill="#fff" stroke="none"/>
+    <path d="M73 60h-9m93 0h8" stroke="#d8a269" stroke-width="8"/>
+    <circle cx="114" cy="28" r="3" fill="#333" stroke="none"/><path d="M106 35q8 7 16 0" fill="none"/>
+    <path d="M72 64c-12 5-19 17-15 31" fill="none" stroke="#f0bd8e" stroke-width="12"/>
+    <path d="M98 149h34" stroke="#76533d"/>
+  </g>
+</svg>

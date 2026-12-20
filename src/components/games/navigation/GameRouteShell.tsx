@@ -10,11 +10,13 @@ import CloudinaryImage from '@/components/common/CloudinaryImage'
 import GameGradePopup from './GameGradePopup'
 
 const TRANG_NGUYEN_EXAM_ROUTE = '/game/lop-1/tieng-viet/trang-nguyen/thi-thu'
+const TRANG_NGUYEN_HUONG_ROUTE = '/game/lop-1/tieng-viet/trang-nguyen/thi-huong'
 
 function isTrangNguyenExamRoute(pathname: string) {
   const normalizedPathname = pathname.replace(/\/+$/, '') || '/'
-  return normalizedPathname === TRANG_NGUYEN_EXAM_ROUTE
-    || normalizedPathname.startsWith(`${TRANG_NGUYEN_EXAM_ROUTE}/`)
+  return [TRANG_NGUYEN_EXAM_ROUTE, TRANG_NGUYEN_HUONG_ROUTE].some(route =>
+    normalizedPathname === route || normalizedPathname.startsWith(`${route}/`),
+  )
 }
 
 function routeInfo(pathname: string) {

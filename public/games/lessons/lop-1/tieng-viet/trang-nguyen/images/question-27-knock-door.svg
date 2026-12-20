@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="title">
+  <title id="title">Ba cảnh bạn nhỏ trước cửa: khép cửa, gõ cửa, mở cửa; dấu sao ở cảnh gõ cửa</title>
+  <rect width="760" height="270" fill="#fff"/>
+  <g stroke="#333" stroke-width="3"><rect x="8" y="28" width="238" height="222" fill="#f7fcff"/><rect x="261" y="28" width="238" height="222" fill="#f7fcff"/><rect x="514" y="28" width="238" height="222" fill="#f7fcff"/></g>
+  <g fill="#62bd5e"><circle cx="34" cy="212" r="20"/><circle cx="62" cy="198" r="24"/><circle cx="226" cy="208" r="21"/><circle cx="281" cy="211" r="22"/><circle cx="478" cy="211" r="23"/><circle cx="544" cy="211" r="22"/><circle cx="724" cy="211" r="24"/></g>
+  <g stroke="#70451e" stroke-width="5" stroke-linejoin="round">
+    <g transform="translate(112 65)"><rect width="100" height="166" fill="#a7632e"/><rect x="9" y="9" width="82" height="148" fill="#e69a42"/><circle cx="78" cy="83" r="5" fill="#f5d452"/></g>
+    <g transform="translate(355 65)"><rect width="100" height="166" fill="#a7632e"/><rect x="9" y="9" width="82" height="148" fill="#e69a42"/><circle cx="78" cy="83" r="5" fill="#f5d452"/></g>
+    <g transform="translate(598 65)"><rect width="100" height="166" fill="#a7632e"/><path d="M11 10 97 0v150l-86 8z" fill="#e69a42"/><circle cx="71" cy="82" r="5" fill="#f5d452"/></g>
+  </g>
+  <g stroke="#6a3d25" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(24 133)"><circle cx="51" cy="24" r="22" fill="#ffd0a8"/><path d="M30 18q18-32 43-9l-2 9" fill="#24242a"/><path d="M37 48q16-8 31 0l11 54H30z" fill="#e84d70"/><path d="M34 58 19 82m56-23 15 15M43 101l-8 42m34-42 9 42" fill="none" stroke-width="9"/></g>
+    <g transform="translate(270 133)"><circle cx="51" cy="24" r="22" fill="#ffd0a8"/><path d="M30 18q18-32 43-9l-2 9" fill="#24242a"/><path d="M37 48q16-8 31 0l11 54H30z" fill="#e84d70"/><path d="M34 58 19 82m56-23 22-24M43 101l-8 42m34-42 9 42" fill="none" stroke-width="9"/><path d="M93 34h20m-8-9 9 9-9 9" fill="none" stroke="#bd4453" stroke-width="4"/></g>
+    <g transform="translate(510 133)"><circle cx="51" cy="24" r="22" fill="#ffd0a8"/><path d="M30 18q18-32 43-9l-2 9" fill="#24242a"/><path d="M37 48q16-8 31 0l11 54H30z" fill="#e84d70"/><path d="M34 58 21 76m55-17-16-22M43 101l-8 42m34-42 9 42" fill="none" stroke-width="9"/></g>
+  </g>
+  <path d="m380 3 7 15 17 1-13 10 5 17-16-10-15 10 5-17-14-10 18-1z" fill="#252525"/>
+</svg>
