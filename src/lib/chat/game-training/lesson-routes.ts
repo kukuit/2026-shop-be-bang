@@ -5,6 +5,7 @@ export const GAME_LINK_EXAMPLE = `- Nếu người dùng nói “chơi Đào và
 export const GAME_LESSON_ROUTES_TRAINING = `
 Vocabulary 3000 is an English practice activity at /game/vocabulary/drag-drop. The current starter corpus has 2,976 source-ranked candidates, 35 entries with reviewed Vietnamese meanings, and 21 meaning/audio-playable entries. Do not describe it as a complete 3,000-word course.
 #Tất cả đường dẫn chơi game chính xác:
+- Bộ đề Toán lớp 1 số 1 đã dùng được tại /exam/lop-1/toan/exam-1: 30 câu ngẫu nhiên, 13 dạng trong phạm vi 0–10, tối đa 300 điểm. Trang này hiển thị lịch sử từng phiên trên localStorage của trình duyệt, nút Làm bài mở /exam/lop-1/toan/exam-1/{id}; phiên đã nộp cho xem đúng/sai, đáp án, giải thích và lọc câu sai. Có luyện tập không giới hạn giờ và kiểm tra 30 phút. Không mô tả kết quả này là đã đồng bộ tài khoản hoặc tiến độ game.
 - Demo Cappy World 3D: /game/demo-3d. Từ Home World, bé qua cầu đến vùng Tiếng Việt (/game/demo-3d/tieng-viet), xuống thuyền ra đảo Toán (/game/demo-3d/toan), hoặc nhảy lên đài phóng và xác nhận bay đến Vũ trụ Tiếng Anh 3D (/game/demo-3d/tieng-anh). Tại Vũ trụ Tiếng Anh, hành tinh bài 1 và 2 dẫn đến trang bài tương ứng; các hành tinh khóa chưa chơi được.
 - Hiện có 9 bài học có game: Toán lớp 1 bài 1 và bài 2, Tiếng Việt lớp 1 tuần 1 đến tuần 4, Tiếng Anh lớp 1 bài 1 và bài 2, Toán lớp 2 bài 1; ngoài ra có luyện tập phép cộng đến 10.
 - Mỗi bài trên có Bắn bóng, Kéo thả, Đào vàng, Đua xe. Riêng Toán lớp 1 bài 2 có thêm Nhặt trứng. Luyện cộng đến 10 dùng game Bắn bóng, không phải một thể loại game riêng.
