@@ -15,7 +15,7 @@ export default function ExamHistory() {
   const [loaded, setLoaded] = useState(false)
   const [error, setError] = useState('')
   const [invalidCount, setInvalidCount] = useState(0)
-  const [mode, setMode] = useState<ExamMode>('PRACTICE')
+  const [mode, setMode] = useState<ExamMode>('TEST')
   const [creating, setCreating] = useState(false)
   const refresh = useCallback(() => {
     try {
@@ -46,17 +46,17 @@ export default function ExamHistory() {
   const completed = attempts.filter(a => a.result)
   return <div className={styles.page}>
     <header className={styles.hero}>
-      <Link href="/game" className={styles.back}>← Bé học & chơi</Link>
+      <Link href="/home" className={styles.back}>← Về cửa hàng</Link>
       <p className={styles.eyebrow}>TOÁN LỚP 1 · BỘ ĐỀ 01</p>
       <h1>Cùng bé chinh phục<br /><span>30 câu Toán vui</span></h1>
       <p>Ôn tập các số từ 0 đến 10 qua 13 dạng câu hỏi. Mỗi lượt là một bộ đề ngẫu nhiên mới.</p>
       <div className={styles.facts}><span>30 câu hỏi</span><span>10 điểm / câu</span><span>Tối đa 300 điểm</span></div>
       <div className={styles.startPanel}>
         <fieldset className={styles.modePicker}><legend>Chọn chế độ làm bài</legend>
-          <label><input type="radio" name="mode" value="PRACTICE" checked={mode === 'PRACTICE'} onChange={() => setMode('PRACTICE')} />
-            <span><strong>Luyện tập</strong><small>Không giới hạn giờ · Kiểm tra từng câu</small></span></label>
           <label><input type="radio" name="mode" value="TEST" checked={mode === 'TEST'} onChange={() => setMode('TEST')} />
             <span><strong>Kiểm tra</strong><small>30 phút · Chấm điểm sau khi nộp</small></span></label>
+          <label><input type="radio" name="mode" value="PRACTICE" checked={mode === 'PRACTICE'} onChange={() => setMode('PRACTICE')} />
+            <span><strong>Luyện tập</strong><small>Không giới hạn giờ · Kiểm tra từng câu</small></span></label>
         </fieldset>
         <button className={styles.primary} onClick={start} disabled={!loaded || creating}>{creating ? 'Đang tạo đề…' : 'Làm bài →'}</button>
       </div>
