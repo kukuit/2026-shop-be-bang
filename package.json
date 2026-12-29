@@ -16,6 +16,8 @@
     "typecheck": "tsc --noEmit",
     "test:math-grade-1-exam": "node scripts/test-math-grade-1-exam.cjs",
     "test:math-grade-1-exam:browser": "node scripts/test-math-grade-1-exam-browser.cjs",
+    "test:english-grade-1-exam": "node scripts/test-english-grade-1-exam.cjs",
+    "test:english-grade-1-exam:browser": "node scripts/test-english-grade-1-exam-browser.cjs",
     "test:trang-nguyen-exam": "node scripts/test-trang-nguyen-exam.cjs",
     "test:control-3d": "node scripts/test-control-3d.cjs",
     "generate:cappy-model": "node scripts/generate-cappy-model.mjs",

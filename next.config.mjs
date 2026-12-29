@@ -1,4 +1,6 @@
 const nextConfig = {
+  // Allow browser/production checks to use an isolated cache alongside a dev server.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   devIndicators: { buildActivity: false },
   images: {
     remotePatterns: [

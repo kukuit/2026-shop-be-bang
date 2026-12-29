@@ -20,6 +20,7 @@ const NAV_ITEMS: Item[] = [
 const LINK_ITEMS: Item[] = [
   { label: 'Ôn tập thi hương TNTV Lớp 1', href: '/game/lop-1/tieng-viet/trang-nguyen/thi-huong' },
   { label: 'Ôn tập Toán lớp 1', href: '/exam/lop-1/toan/exam-1' },
+  { label: 'Kiểm tra Tiếng Anh lớp 1 · Unit 1–8', href: '/exam/lop-1/anh-van/exam-1-8' },
 ]
 
 const CONTAINER = 'mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8'
