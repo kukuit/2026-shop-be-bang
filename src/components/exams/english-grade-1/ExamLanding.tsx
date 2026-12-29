@@ -46,7 +46,7 @@ function Landing({ ownerId, userId }: { ownerId: string; userId?: string }) {
   const completed = attempts.filter(a => a.result), pending = attempts.find(a => a.status === 'in_progress')
   return <main className={`${shared.page} ${styles.page}`}>
     <header className={styles.hero}>
-      <div><Link href="/home" className={shared.back}>← Về cửa hàng</Link>
+      <div><Link href="/" className={shared.back}>← Về cửa hàng</Link>
         <p className={shared.eyebrow}>TIẾNG ANH LỚP 1 · UNIT 1–8</p>
         <h1>Kiểm tra tiếng Anh lớp 1</h1><p className={styles.subtitle}>Ôn tập Unit 1–8 · Mỗi lần làm bài là một hành trình mới.</p>
         <div className={styles.facts}><span><BookOpen size={18} />30 câu hỏi</span><span><Clock3 size={18} />30 phút</span><span><Trophy size={18} />300 điểm</span><span><Headphones size={18} />12 dạng câu</span></div>

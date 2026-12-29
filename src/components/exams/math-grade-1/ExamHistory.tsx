@@ -46,7 +46,7 @@ export default function ExamHistory() {
   const completed = attempts.filter(a => a.result)
   return <div className={styles.page}>
     <header className={styles.hero}>
-      <Link href="/home" className={styles.back}>← Về cửa hàng</Link>
+      <Link href="/" className={styles.back}>← Về cửa hàng</Link>
       <p className={styles.eyebrow}>TOÁN LỚP 1 · BỘ ĐỀ 01</p>
       <h1>Cùng bé chinh phục<br /><span>30 câu Toán vui</span></h1>
       <p>Ôn tập các số từ 0 đến 10 qua 13 dạng câu hỏi. Mỗi lượt là một bộ đề ngẫu nhiên mới.</p>
