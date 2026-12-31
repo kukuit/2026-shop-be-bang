@@ -1,74 +1,121 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const createLoader = require('./lib/load-project-ts.cjs')
+const load = require('./lib/load-project-ts.cjs')()
+const domain = load('src/modules/farm/domain.ts')
+const { materialSchema, careSchema, farmSchema } = load('src/modules/farm/schemas.ts')
+const { materialFixtures } = load('src/modules/farm/fixtures.ts')
+const material = {
+  id: 'purchase',
+  purchaseDate: '2026-12-31',
+  content: 'Phân bón',
+  amount: 100000,
+  paymentStatus: 'UNKNOWN',
+  imageIds: [],
+}
 
-const load = createLoader()
-const money = load('src/modules/farm/domain/money.ts')
-const inventory = load('src/modules/farm/domain/inventory.ts')
-const { gardenSchema, taskSchema, careLogSchema, purchaseSchema, saleSchema, memberSchema, isValidFarmDate } = load('src/modules/farm/schemas/records.ts')
-
-test('localized values parse with Vietnamese decimal and thousands separators', () => {
-  assert.equal(money.parseLocalizedNumber('1.234,5'), 1234.5)
-  assert.equal(money.parseLocalizedNumber('2,75'), 2.75)
-  assert.equal(money.parseLocalizedNumber('1.234'), 1234)
-  assert.equal(money.parseVnd('1.234'), 1234)
-  assert.throws(() => money.parseVnd('1,5'), error => error.code === 'INTEGER_REQUIRED')
-  assert.throws(() => money.parseLocalizedNumber('NaN'), error => error.code === 'INVALID_NUMBER')
-  assert.throws(() => money.parseLocalizedNumber('999999999999999999999999'), error => error.code === 'NUMBER_OUT_OF_RANGE')
-})
-
-test('line money rounds once and keeps VND as a safe integer', () => {
-  assert.equal(money.moneyForQuantity(25000, 450000, 25000), 450000)
-  assert.equal(money.moneyForQuantity(5000, 450000, 25000), 90000)
-  assert.equal(money.roundSafeRatio(10001, 3), 3334)
-})
-
-test('lot allocation chooses earliest expiry then oldest receipt and skips expired lots', () => {
-  const lots = [
-    { id: 'late', remainingQty: 6000, expiresOn: '2027-10-01', receivedAt: '2026-10-01' },
-    { id: 'expired', remainingQty: 10000, expiresOn: '2026-01-01', receivedAt: '2025-01-01' },
-    { id: 'early2', remainingQty: 3000, expiresOn: '2027-05-01', receivedAt: '2026-02-01' },
-    { id: 'early1', remainingQty: 2000, expiresOn: '2027-05-01', receivedAt: '2026-01-01' },
-  ]
-  const allocation = inventory.allocateLots(lots, 4000, '2026-12-01')
-  assert.deepEqual(allocation.map(item => [item.lot.id, item.qty]), [['early1', 2000], ['early2', 2000]])
-  assert.throws(() => inventory.allocateLots(lots, 12000, '2026-12-01'), error => error.code === 'INSUFFICIENT_STOCK')
-})
-
-test('partial stock issue uses remaining value and final issue consumes the exact remainder', () => {
-  assert.equal(inventory.valueOfStockIssue(25000, 450000, 10000), 180000)
-  assert.equal(inventory.valueOfStockIssue(15000, 270000, 5000), 90000)
-  assert.equal(inventory.valueOfStockIssue(1, 3, 1), 3)
-  assert.equal(inventory.assertStockReconciles(3, [{ remainingQty: 1 }, { remainingQty: 2 }], [{ qtyDelta: 5 }, { qtyDelta: -2 }]).valid, true)
-})
-
-test('farm schemas reject invalid and client supplied computed values', () => {
-  assert.equal(gardenSchema.safeParse({ name: 'Vườn A', address: 'Long An', areaCong: 4, variety: 'Cam', plantedYear: 2024, totalCostVnd: 0 }).success, false)
-  assert.equal(taskSchema.safeParse({ gardenId: '../other', type: 'WATER', title: 'Tưới', originalDueDate: '2026-12-01', dueDate: '2026-12-01' }).success, false)
-  assert.equal(careLogSchema.safeParse({ gardenId: 'a', performedAt: '2099-01-01T00:00:00Z', type: 'SPRAY', title: 'Phun', usedItems: [{ supplyId: 's', qty: -1 }] }).success, false)
-  assert.equal(purchaseSchema.safeParse({ supplierName: '', purchasedAt: '2026-12-01', post: true, totalVnd: 900000, paidVnd: 0, requestId: 'x', items: [] }).success, false)
-  assert.equal(saleSchema.safeParse({ gardenId: 'a', buyerName: 'B', soldAt: '2026-12-01', items: [{ harvestId: 'h', qtyG: 0, pricePerKgVnd: 12000 }] }).success, false)
-  assert.equal(taskSchema.safeParse({ gardenId: 'a', type: 'WATER', title: 'Tưới', originalDueDate: '2026-12-01', dueDate: '2026-12-01', plannedItems: [{ supplyId: 's' }] }).success, false)
-})
-
-test('farm calendar dates reject impossible days and member lookup accepts exact normalized usernames', () => {
-  assert.equal(isValidFarmDate('2024-02-29'), true)
-  assert.equal(isValidFarmDate('2025-02-29'), false)
-  assert.equal(isValidFarmDate('2026-13-01'), false)
-  assert.equal(memberSchema.safeParse({ userId: 'account.name', role: 'EDITOR' }).success, true)
-  assert.equal(memberSchema.safeParse({ userId: '../other', role: 'OWNER' }).success, false)
-})
-
-test('cross-stage sample arithmetic stays consistent at base-unit precision', () => {
-  const stockG = 2 * 25000 - 10000 - 5000
-  const purchaseTotalVnd = 2 * 450000
-  const stockValueVnd = purchaseTotalVnd - 180000 - 90000
-  const costAVnd = 180000 + 2 * 250000 + 120000
-  const costBVnd = 90000
-  const revenueAVnd = money.moneyForQuantity(300000, 12000, 1000)
-  const profitAVnd = revenueAVnd - costAVnd
-  assert.deepEqual({ purchaseTotalVnd, stockG, stockValueVnd, costAVnd, costBVnd, unsoldG: 500000 - 300000, revenueAVnd, profitAVnd, profitPerCongAVnd: Math.round(profitAVnd / 4), costPerHarvestedKgAVnd: Math.round(costAVnd / 500) }, {
-    purchaseTotalVnd: 900000, stockG: 35000, stockValueVnd: 630000, costAVnd: 800000, costBVnd: 90000, unsoldG: 200000, revenueAVnd: 3600000, profitAVnd: 2800000, profitPerCongAVnd: 700000, costPerHarvestedKgAVnd: 1600,
+test('specified fixture summary: UNKNOWN is not confirmed debt', () => {
+  assert.deepEqual(domain.materialSummary(materialFixtures), {
+    totalAmount: 7110000,
+    totalPaid: 4160000,
+    totalDebt: 0,
+    totalUnknown: 2950000,
+    count: 3,
   })
-  assert.equal(profitAVnd - costBVnd, 2710000)
+  assert.deepEqual(
+    domain.materialSummary([
+      { amount: 100, paidAmount: 40, paymentStatus: 'PARTIAL' },
+      { amount: 50, paidAmount: 0, paymentStatus: 'UNPAID' },
+      { amount: 80, paidAmount: null, paymentStatus: 'UNKNOWN' },
+    ]),
+    { totalAmount: 230, totalPaid: 40, totalDebt: 110, totalUnknown: 80, count: 3 }
+  )
+})
+test('payment writes normalize PAID, UNPAID, UNKNOWN and validate PARTIAL', () => {
+  assert.equal(
+    materialSchema.parse({ ...material, paymentStatus: 'PAID', paidAmount: 1 }).paidAmount,
+    100000
+  )
+  assert.equal(
+    materialSchema.parse({ ...material, paymentStatus: 'UNPAID', paidAmount: 99 }).paidAmount,
+    0
+  )
+  assert.equal(materialSchema.parse({ ...material, paidAmount: 99 }).paidAmount, null)
+  for (const paidAmount of [null, 0, -1, 100000, 200000, 1.5])
+    assert.equal(
+      materialSchema.safeParse({ ...material, paymentStatus: 'PARTIAL', paidAmount }).success,
+      false
+    )
+  assert.equal(
+    materialSchema.parse({ ...material, paymentStatus: 'PARTIAL', paidAmount: 12345 }).paidAmount,
+    12345
+  )
+  for (const amount of [NaN, Infinity, -1, 1.5, Number.MAX_SAFE_INTEGER])
+    assert.equal(materialSchema.safeParse({ ...material, amount }).success, false)
+})
+test('business dates, timezone boundaries and Vietnamese slugs', () => {
+  for (const value of ['2026-02-29', '2026-04-31', '2026-2-01', 'not-a-date'])
+    assert.equal(domain.validDate(value), false)
+  assert.equal(domain.validDate('2028-02-29'), true)
+  assert.equal(domain.todayVietnam(new Date('2026-12-31T16:59:59Z')), '2026-12-31')
+  assert.equal(domain.todayVietnam(new Date('2026-12-31T17:00:00Z')), '2027-01-01')
+  assert.equal(domain.formatDate('2027-01-08'), '08/01/2027')
+  assert.equal(domain.slugify(' Vườn 7 Hùng! '), 'vuon-7-hung')
+})
+test('care completion dates and overdue do not require new stored statuses', () => {
+  const care = { id: 'care', content: 'Tưới', scheduledDate: '2026-12-31', status: 'PLANNED' }
+  assert.equal(
+    careSchema.parse({ ...care, status: 'COMPLETED' }).completedDate,
+    domain.todayVietnam()
+  )
+  assert.equal(careSchema.parse({ ...care, completedDate: '2026-12-31' }).completedDate, null)
+  assert.equal(careSchema.parse(care).cost, 0)
+  assert.equal(careSchema.parse({ ...care, cost: 1500000 }).cost, 1500000)
+  for (const cost of [-1, 0.5, NaN, Infinity, 1000000000001])
+    assert.equal(careSchema.safeParse({ ...care, cost }).success, false)
+  assert.equal(careSchema.safeParse({ ...care, status: 'OVERDUE' }).success, false)
+  assert.equal(domain.isOverdue(care, '2026-12-31'), false)
+  assert.equal(domain.isOverdue(care, '2027-01-01'), true)
+  assert.equal(domain.isOverdue({ ...care, status: 'COMPLETED' }, '2027-01-01'), false)
+})
+test('care ordering: scheduled date newest first regardless of status', () => {
+  const record = (id, scheduledDate, status, completedDate = null) => ({
+    id,
+    scheduledDate,
+    status,
+    completedDate,
+  })
+  const items = [
+    record('done-old', '2026-01-01', 'COMPLETED', '2026-12-01'),
+    record('future', '2027-01-10', 'PLANNED'),
+    record('done-new', '2027-01-15', 'COMPLETED', '2027-01-15'),
+    record('today', '2026-12-31', 'IN_PROGRESS'),
+    record('overdue', '2026-12-01', 'PLANNED'),
+  ]
+  assert.deepEqual(
+    domain.sortCare(items).map((item) => item.id),
+    ['done-new', 'future', 'today', 'overdue', 'done-old']
+  )
+})
+test('filters and newest-first order use whole calendar dates', () => {
+  const records = materialFixtures.map((item) => ({ ...item, createdAt: '2026-12-31' }))
+  assert.deepEqual(
+    domain.filterMaterials(records, {}).map((item) => item.id),
+    ['sample-material-3', 'sample-material-2', 'sample-material-1']
+  )
+  assert.equal(
+    domain.materialSummary(
+      domain.filterMaterials(records, { from: '2026-12-01', to: '2026-12-30' })
+    ).totalAmount,
+    3810000
+  )
+  assert.equal(domain.filterMaterials(records, { status: 'PAID' }).length, 2)
+})
+test('strict schemas reject ownership injection, duplicate images and invalid slugs', () => {
+  for (const extra of [{ ownerId: 'attacker' }, { farmId: 'another' }, { totalCost: 0 }])
+    assert.equal(materialSchema.safeParse({ ...material, ...extra }).success, false)
+  assert.equal(materialSchema.safeParse({ ...material, imageIds: ['a', 'a'] }).success, false)
+  const garden = { id: 'garden', name: 'Vườn', slug: 'vuon' }
+  assert.equal(farmSchema.parse(garden).isActive, true)
+  for (const slug of ['../bad', 'Vườn', 'api', 'drafts', 'images', 'bootstrap'])
+    assert.equal(farmSchema.safeParse({ ...garden, slug }).success, false)
 })

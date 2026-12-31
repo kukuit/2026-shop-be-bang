@@ -1,0 +1,8 @@
+$kind: collection
+name: Farm MVP security smoke checks
+description: Read-only unauthenticated checks. No real farm records are created or changed.
+variables:
+  baseUrl: 'http://127.0.0.1:3040'
+  viewerSession: ''
+auth:
+  type: noauth

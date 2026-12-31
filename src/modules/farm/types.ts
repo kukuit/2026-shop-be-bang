@@ -1,17 +1,79 @@
-export const FARM_ROLES = ['OWNER', 'EDITOR', 'VIEWER'] as const
-export type FarmRole = typeof FARM_ROLES[number]
-
-export const FARM_RESOURCES = [
-  'gardens', 'tasks', 'careLogs', 'supplies', 'suppliers', 'purchases', 'stockLots', 'stockMovements',
-  'seasons', 'workers', 'laborEntries', 'expenses', 'harvests', 'buyers', 'sales', 'payments', 'members',
-] as const
-export type FarmResource = typeof FARM_RESOURCES[number]
-export type FarmPermission = 'read' | 'write' | 'manage'
-export type FarmRecord = Record<string, unknown> & { id: string }
-
-export const FARM_RESOURCE_LABELS: Record<FarmResource, string> = {
-  gardens: 'Vườn', tasks: 'Lịch công việc', careLogs: 'Nhật ký chăm sóc', supplies: 'Vật tư',
-  suppliers: 'Đại lý', purchases: 'Phiếu nhập', stockLots: 'Lô tồn kho', stockMovements: 'Thẻ kho',
-  seasons: 'Mùa vụ', workers: 'Nhân công', laborEntries: 'Ngày công', expenses: 'Chi phí khác',
-  harvests: 'Thu hoạch', buyers: 'Người mua', sales: 'Phiếu bán', payments: 'Giao dịch thu chi', members: 'Thành viên',
+export const PAYMENT_LABELS = {
+  UNKNOWN: 'Chưa xác nhận',
+  UNPAID: 'Chưa thanh toán',
+  PARTIAL: 'Thanh toán một phần',
+  PAID: 'Đã thanh toán',
+} as const
+export const CARE_LABELS = {
+  PLANNED: 'Dự kiến',
+  IN_PROGRESS: 'Đang làm',
+  COMPLETED: 'Đã hoàn thành',
+} as const
+export type FarmPaymentStatus = keyof typeof PAYMENT_LABELS
+export type FarmCareStatus = keyof typeof CARE_LABELS
+export type RecordKind = 'materials' | 'care' | 'cover'
+export interface FarmAccess {
+  mode: 'edit' | 'view'
+  userId: string
+  displayName: string
+}
+export interface FarmImage {
+  id: string
+  url: string
+  publicId: string
+  width?: number
+  height?: number
+  bytes?: number
+  createdAt: string
+}
+export interface Farm {
+  id: string
+  name: string
+  slug: string
+  image: FarmImage | null
+  description: string
+  ownerId: string
+  isActive: boolean
+  version: number
+  createdAt: string
+  updatedAt: string
+}
+export interface FarmRecord {
+  id: string
+  farmId: string
+  content: string
+  note: string
+  images: FarmImage[]
+  version: number
+  createdAt: string
+  updatedAt: string
+}
+export interface FarmMaterial extends FarmRecord {
+  purchaseDate: string
+  amount: number
+  paidAmount: number | null
+  paymentStatus: FarmPaymentStatus
+  supplier: string
+}
+export interface FarmCare extends FarmRecord {
+  scheduledDate: string
+  cost: number
+  completedDate: string | null
+  status: FarmCareStatus
+}
+export interface MaterialFilters {
+  status?: string
+  from?: string
+  to?: string
+}
+export interface MaterialSummary {
+  totalAmount: number
+  totalPaid: number
+  totalDebt: number
+  totalUnknown: number
+  count: number
+}
+export interface FarmCardData extends Farm {
+  totalAmount: number
+  pendingCare: number
 }

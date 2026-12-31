@@ -1,54 +1,83 @@
-# Nhật ký triển khai Farm
+# Báo cáo triển khai Farm MVP
 
-Phạm vi thực hiện theo `codex-shopbebang-farm.md`. Farm nằm độc lập trong `src/modules/farm`, route/API riêng và dữ liệu dưới `shopbebangcom/farm/workspaces/{FARM_WORKSPACE_ID}`. Không deploy, không khởi tạo workspace và không ghi dữ liệu production.
+## Phạm vi đã triển khai
 
-## Trạng thái
+- Danh sách vườn theo quyền, thêm/sửa, slug unique, ảnh đại diện, archive/khôi phục; hai vườn mặc định dùng chung routing/component.
+- Layout độc lập không có phần bán hàng; header/tab sticky; tab Chăm sóc đứng trước và mở mặc định, cả hai tab cỡ chữ 16px và rộng tối thiểu 140px; desktop table, mobile/tablet card, form fullscreen và footer thao tác sticky.
+- Vật tư CRUD, ngày mua/nội dung nhiều dòng/VNĐ/cửa hàng/ghi chú/ảnh; UNKNOWN, UNPAID, PARTIAL, PAID; tổng và bộ lọc theo trạng thái/khoảng ngày; gợi ý cửa hàng từ bản ghi thực tế.
+- Chăm sóc CRUD, chi phí tùy chọn bằng số nguyên VNĐ (thuê nhân công, máy bay xịt…), tổng chi phí theo bộ lọc; đổi trạng thái nhanh, điền ngày hoàn thành, xác nhận mở lại và xóa ngày; quá hạn theo ngày Việt Nam, sắp xếp ngày dự kiến mới nhất trước trên cả bảng và card, không chia thứ tự theo trạng thái. Bản ghi chưa có chi phí được đọc là 0, không cần migration.
+- Upload nhiều ảnh/camera/preview/progress/retry/remove; resize lựa chọn 1280/1600/1920px trước upload theo kỹ thuật Product; WebP 0.85, fallback an toàn; gallery fullscreen/zoom/swipe/phím mũi tên/Escape.
+- API server validation, owner/admin, bảo vệ ghi cross-site, version conflict, ID ổn định cho create retry, ảnh riêng tư và registry cleanup bền vững.
+- Loading cho tới khi hoàn tất kiểm tra auth/quyền Farm; cổng vào bằng tài khoản hoặc mã xem 4 số. Mã lưu bcrypt trong cấu hình server, phiên xem 12 giờ qua cookie HttpOnly; mọi thao tác ghi bị chặn tại API/service và ẩn trên giao diện. Tài khoản quản lý có nút Đổi mã xem; thay mã vô hiệu hóa toàn bộ phiên xem cũ.
+- Loading/empty/error/retry/toast, xác nhận xóa và bỏ form chưa lưu. Toast một dòng cao 40px ở góc dưới phải, trượt lên khi hiện/trượt xuống khi đóng; tự ẩn sau 3,5 giây (lỗi 6,5 giây) hoặc bấm nút đóng. Mobile đặt trên nút Thêm; thông báo dài dùng dấu ba chấm, hỗ trợ giảm chuyển động. Không tạo kho, mùa vụ, danh mục vật tư/nhà cung cấp, thu hoạch hoặc báo cáo lợi nhuận.
 
-- [x] Đọc tài liệu farm, hướng dẫn repo, trạng thái Git và kiến trúc hiện tại: auth, Firebase Admin, TanStack Query, routing, shell, analytics, short links, indexes, scripts và thư viện.
-- [x] Giai đoạn 1 — nhật ký vườn: workspace/member guard và role; vườn, lịch chăm sóc, nhật ký, hoàn thành lịch cùng transaction, nhắc lịch, sự kiện, archive/delete policy, ghi chú, bộ lọc, cursor list, overview, thành viên và giao diện mobile-first.
-- [x] Giai đoạn 2 — kho: vật tư/đại lý, phiếu nháp và ghi sổ, hóa đơn, lot snapshot, FEFO/chọn lô, giá vốn còn lại, xuất kho từ nhật ký, thẻ kho, kiểm kê có lý do, tồn thấp/hạn dùng/dự báo, đảo bút toán và truy vết.
-- [x] Giai đoạn 3 — kinh tế vườn: vụ mùa và chốt/mở lại, nhân công/chi phí, thu hoạch nhiều hạng, bán hàng và tồn sản lượng, thanh toán một phần/đảo, công nợ, báo cáo theo kỳ/vườn/vụ và truy tới chứng từ.
-- [x] Phân quyền OWNER/EDITOR/VIEWER, kiểm tra dữ liệu bằng Zod, số tiền VND nguyên, kiểm soát version/idempotency và các nghiệp vụ liên quan trong Firestore transaction.
-- [x] Tách shell farm, metadata noindex, cache private/no-store, loại pageview/query khỏi Google Analytics, dành riêng/chặn short link farm; giữ các route shop/game hiện tại.
-- [x] Script khởi tạo mặc định dry-run, tài liệu vận hành/API, composite indexes và kiểm tra độc lập.
+## Thay đổi dữ liệu thật được yêu cầu
 
-## File chính
+Trên project `fir-crud-restapi-275fd`, đã dry-run rồi xóa `shopbebangcom/farm/workspaces` bằng script giới hạn đường dẫn. Workspace cũ `khang1990-farm` chứa 1 garden, 1 member, 1 operation. Sau khi xóa, kiểm tra `verifiedRemaining: 0`.
 
-- `src/modules/farm/`: types, schemas, domain, server services, TanStack hooks, component và cấu hình.
-- `src/app/farm/`, `src/app/api/farm/`: route giao diện và API.
-- `scripts/farm-init.cjs`, `scripts/test-farm.cjs`, `scripts/test-farm-integration.cjs`.
-- `docs/farm/README.md`, `docs/farm/api.openapi.yaml`.
-- Tích hợp cần thiết: `SiteShell.tsx`, `GoogleAnalytics.tsx`, `tailwind.config.ts`, short links, `firestore.indexes.json`, `package.json`.
+Đã tạo hai vườn mặc định rỗng với owner là tài khoản chủ cũ bằng `farm-bootstrap.cjs`. Không seed vật tư/chăm sóc mẫu vào production. Không đổi user, auth session, Product, Order, Game hoặc Exam.
 
-## Kiểm tra cuối
+Rules live đã đọc qua Firebase Rules API: deny read/write client theo mặc định. Không cần triển khai Rules mới. Dữ liệu MVP dùng cùng Firestore hiện có, các collection farms/materials/care/slugs/drafts/images trong namespace Farm. Không có Prisma migration.
 
-- `npm run typecheck`: PASS.
-- `npm run test:farm`: PASS, 7/7.
-- `npm run test:farm:integration`: SKIP an toàn do môi trường chưa đặt `FIRESTORE_EMULATOR_HOST` và `FARM_TEST_FIREBASE_PROJECT_ID`. Runner không fallback sang `FIREBASE_PROJECT_ID` hoặc credentials production.
-- `npm run test:short-links`: PASS, 4/4.
-- `npm run test:product-catalog`: PASS, 14 passed, 1 emulator test skipped.
-- `npm run test:orders`: PASS cho unit checks; kiểm tra transaction của orders vẫn cần emulator/staging.
-- `npm run test:game-me`: PASS, 25/25.
-- `npm run lint`: PASS; chỉ có warning sẵn có ở một số file game, auth menu, reward shop, voice và nội dung bài thi không thuộc Farm.
-- `npm run build`: PASS; Next.js compile, lint/type validation, thu thập dữ liệu trang, sinh static pages và build traces hoàn tất. Build có route `/farm`, `/farm/[...segments]`, `/api/farm` và `/api/farm/[...path]`.
-- `node --check scripts/farm-init.cjs`, `node --check scripts/test-farm-integration.cjs`: PASS.
-- JSON indexes và YAML OpenAPI parse thành công; `git diff --check` không phát hiện whitespace error (Git chỉ báo cảnh báo chuyển LF sang CRLF trên một số file Windows).
+## File tạo mới
 
-## Ghi chú deploy index
+- Routes: `src/app/farm/page.tsx`, `loading.tsx`, `[slug]/layout.tsx`, `[slug]/page.tsx`, `[slug]/vat-tu/page.tsx`, `[slug]/cham-soc/page.tsx`.
+- Domain: `src/modules/farm/domain.ts`, `schemas.ts`, `fixtures.ts`, `image-processing.ts`.
+- Components: `FarmHome.tsx`, `FarmGardenLayout.tsx`, `FarmRecords.tsx`, `FarmForms.tsx`, `FarmImages.tsx`, `shared.tsx`, `farm.css` trong `src/modules/farm/components/`.
+- Server: `src/modules/farm/server/service.ts`, `images.ts`, `http.ts`.
+- Scripts: `farm-reset-legacy.cjs`, `farm-bootstrap.cjs`, `farm-cleanup-images.cjs`, `farm-audit-rules.cjs`, `test-farm-http.cjs`, `test-farm-browser.cjs`, `test-farm-live-images.cjs`, `lib/farm-test-db.cjs` trong `scripts/`.
+- Hợp đồng mới: `docs/farm/api.md`; Postman collection `postman/collections/farm-mvp/.resources/definition.yaml` và ba file `.request.yaml`. Hai tài liệu README/implementation hiện có được viết lại.
 
-- Người dùng đã chạy Firebase CLI thủ công; lần chạy dừng với HTTP 400 do manifest chứa composite index một trường `stockLots.purchaseId`. Firestore đã có automatic single-field index cho truy vấn này, nên đã bỏ định nghĩa composite dư khỏi `firestore.indexes.json`; index `stockLots.supplyId + remainingQty` vẫn giữ cho truy vấn lọc lượng tồn.
-- CLI cũng cảnh báo một index `products` có trên project nhưng thiếu trong manifest. Người dùng chọn Yes ở bước xóa; đã thêm lại định nghĩa index đó vào manifest để các lần đồng bộ sau giữ được index của website. Chưa xác minh trạng thái từ Firebase Console và không chạy deploy tiếp.
+## File chỉnh sửa/thay thế/xóa
 
-## Ghi chú giao diện
+- Thay thế module Farm cũ: `types.ts`, `hooks/api.ts`, `server/context.ts`, hai API route Farm, `app/farm/layout.tsx`, script seed và hai script kiểm tra Farm.
+- Xóa catch-all page cũ, các component/form/config ERP, domain money/inventory, schemas/records và server records/g1/g2/g3.
+- Xóa brief ERP cũ `codex-shopbebang-farm.md` và OpenAPI cũ, thay bằng hợp đồng MVP; viết lại tài liệu Farm.
+- `src/app/robots.ts`: chặn crawler Farm; `next.config.mjs`: redirect slug sang tab Chăm sóc; `package.json`: lệnh vận hành/kiểm tra Farm mới.
+- Tái sử dụng SiteShell, auth và Product image utility, không sửa code các phần này.
 
-- Trạng thái tải dữ liệu nội dung Farm dùng icon vòng tròn quay, căn giữa khu vực chờ; trạng thái tải toàn trang ban đầu cũng dùng cùng kiểu hiển thị nhưng giữ chiều cao toàn màn hình.
+## Kiểm tra và giới hạn bằng chứng
 
-## Cần cấu hình/kiểm tra trước khi vận hành
+Kết quả kiểm tra cuối được cập nhật sau build/browser cuối. Các vòng đã chạy:
 
-- Cấu hình `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` và `FARM_WORKSPACE_ID` ở server; không đưa secrets vào repository.
-- Chạy `npm run farm:init -- --owner-id USER_ID --project-id PROJECT_ID` để xem dry-run. Chỉ chạy thêm `--apply` sau khi xác nhận project, workspace và tài khoản owner.
-- Repo không có Firestore Rules. Đối chiếu Rules đang dùng trên Firebase để bảo đảm client không đọc/ghi trực tiếp nhánh Farm; API dùng Firebase Admin và kiểm tra thành viên/role ở server.
-- Chưa có Storage Rules private nên chưa bật ảnh/tệp đính kèm.
-- Emulator chưa được cấu hình, do đó transaction/API trên Firestore chưa được chạy end-to-end. Cần chạy `npm run test:farm:integration` với emulator cô lập.
-- Chưa chơi thử trực tiếp trên trình duyệt/điện thoại; cần kiểm tra kích thước chạm, bố cục và luồng thao tác thực tế.
-- Không chạy `farm:init --apply`, không deploy indexes/app, không ghi dữ liệu production.
+- 7 nhóm domain/schema tests đạt: số tiền mẫu 7.110.000đ / 4.160.000đ / 0đ / 2.950.000đ, PARTIAL, ngày/timezone, sắp xếp/lọc, payload injection.
+- 8 nhóm service/HTTP tests đạt với Firestore double: quyền, vườn độc lập, archive, slug/version, retry, cập nhật/xóa, trạng thái chăm sóc, ảnh đúng binding, cleanup lỗi và upload MIME.
+- Chrome desktop 1440px, mobile 390px, tablet 768px: UI thao tác thật, API fixtures; tạo vật tư rồi reload, trạng thái nhanh, mở lại/xóa/bỏ form có xác nhận, vườn rỗng độc lập, gallery zoom/Escape, không tràn ngang. Tạo/sửa vườn, slug tự sinh, đổi slug đổi route, archive/hiện vườn lưu trữ, retry lỗi tải dữ liệu và retry upload đều đạt. Ảnh 2400×1200 đã chuyển WebP 1280×640 trước XMLHttpRequest.
+- HTTP live trên Next production: 5 API dữ liệu/ảnh đều từ chối chưa đăng nhập (401, no-store), mutation khác origin bị chặn (403), trang noindex, slug redirect HTTP 307 và sitemap không chứa Farm đều đạt.
+- Product catalog: 14 đạt, 1 emulator test bỏ qua; combo: 5 đạt; Order/cart, Cloudinary URL, short-link: đạt.
+- Game progress: 25 đạt; đề Toán 1 và Tiếng Anh 1: mỗi bộ 1000 seed / 30000 câu đạt. Bộ Trạng Nguyên lỗi sẵn có ở `tag-name sheet width must match its manifest`: test đọc header theo PNG trong khi asset hiện có là WebP (đọc ra 167772160 thay vì 1536). File test/game/asset này không có diff trong tác vụ Farm.
+- Cloudinary live: dùng PNG màu trơn sinh từ mã, upload 2400×1200 được server resize thành 1920×960; proxy ảnh gốc/thumbnail đạt, URL Cloudinary không chữ ký bị từ chối 401. Đã xóa ảnh thử và registry sau test, không tạo record vật tư/chăm sóc.
+- Typecheck đạt; lint Farm không warning. Lint toàn repo còn warning sẵn có trong Game/Exam/AuthMenu; không có lỗi mới từ Farm.
+- Production build cuối sau bổ sung cờ khởi tạo mặc định: **đạt, exit 0** (220 static pages). Log tại `node_modules/.cache/farm-build.log`. `npm run typecheck` và lint riêng Farm của mã cuối cũng đạt, không warning từ Farm.
+
+Postman CLI bị lỗi registry managed Private Cloud manifest ngay lúc khởi động; `postman status` và collection lint không chạy được, chưa chạy init/run/search/context graph. Chưa xác minh consumer ngoài repository bằng Postman. Collection và API contract được lưu cục bộ; cả 4 YAML đã parse và script assertions đã kiểm tra cú pháp JavaScript, không thay thế Postman lint/run. Không thay provider hay cài thêm thư viện.
+
+Không có emulator local trong môi trường này. Kiểm thử service không chứng minh toàn bộ hành vi của emulator; browser fixtures không chứng minh toàn bộ CRUD với auth/Firestore live. Thao tác chụp camera/HEIC, orientation từ thiết bị iOS thật, mạng chập chờn và swipe trên điện thoại thật vẫn cần kiểm tra trên thiết bị. JPEG/PNG/WebP được hỗ trợ; HEIC không được chấp nhận. Tác vụ cleanup được cung cấp dưới dạng lệnh vận hành, chưa tự lên lịch.
+
+## Quyết định triển khai
+
+Giữ convention module `src/modules/farm/` và namespace Firestore của repository thay vì tạo database khác. Ảnh đi qua proxy riêng tư để tránh public hóa đơn; dùng Cloudinary authenticated cho cả ảnh gốc/thumbnail theo [tài liệu Cloudinary](https://cloudinary.com/documentation/control_access_to_media). Dữ liệu cũ được xóa theo yêu cầu bổ sung, thay cho điều khoản giữ lịch sử trong brief ban đầu. Seed mẫu chỉ cho development/emulator; bootstrap production chỉ tạo hai vườn rỗng.
+
+## Sửa lỗi cuộn form
+
+Tách vùng cuộn `.dialog-body` thành div bọc fieldset, đổi form từ `display: contents` thành flex column có `min-height: 0`. Header/footer giữ nguyên vị trí; nội dung dài cuộn độc lập, không tràn xuống dưới Hủy/Lưu. Áp dụng chung cho form vườn, vật tư và chăm sóc.
+
+Chrome với API fixtures trên Next dev đã kiểm tra cuộn bằng wheel, chạm tới trường cuối và footer không che nội dung: vật tư ở desktop/tablet/mobile, chăm sóc có 1 và 10 ảnh, form vườn trên mobile (9 trường hợp). Toàn bộ luồng browser trước đó cũng đạt. `npm run typecheck` và lint riêng Farm đạt. Bản sửa giao diện này chưa chạy lại production build hoặc thử trên điện thoại thật.
+
+## Tab mặc định và chi phí chăm sóc
+
+Chăm sóc đứng trước Vật tư NN và mở khi chọn vườn hoặc truy cập `/farm/{slug}`. Hai tab dùng chữ 16px, chiều rộng tối thiểu 140px; `.farm-tabs` có padding ngang 24px và gap 24px (mobile giữ padding 12px, gap 8px). Form chăm sóc có chi phí tùy chọn; để trống lưu 0. Bảng/card hiển thị chi phí và phần tổng hợp cộng theo bộ lọc. Đổi trạng thái hoặc PATCH từ phiên bản cũ không truyền chi phí vẫn giữ số tiền đã lưu.
+
+Kiểm tra bổ sung: 7 nhóm domain/schema và 9 nhóm service/HTTP với Firestore double đạt, gồm chi phí hợp lệ/không hợp lệ, thêm/sửa/xóa, tổng theo trạng thái và bản ghi cũ chưa có trường này. Chrome với API fixtures đạt các luồng trên desktop/mobile/tablet, xác nhận thứ tự tab, mặc định Chăm sóc, font 18px/rộng 140px, nhập 1.500.000đ và hiển thị ở card/tổng; cuộn form có trường mới vẫn đạt. HTTP trên Next dev xác nhận redirect mới và bảo vệ endpoint; lint Farm đạt. Chưa chạy lại production build hoặc ghi chi phí thử vào Firestore live cho thay đổi này.
+
+## Auth và mã xem có thể thay đổi
+
+Thêm `/api/farm/access` GET/POST/PATCH/DELETE và `server/viewer.ts`; cookie phiên xem có phạm vi `/api/farm`, Secure ở production, HttpOnly và SameSite=Lax. Mã và token không nằm trong Git hoặc phản hồi API. Cấu hình lưu tại `settings/viewerAccess`, token hash tại `viewerSessions`, giới hạn nhập mã tại `viewerRateLimits`; tất cả trong namespace Farm. Mã có 4 số, hỗ trợ số 0 đầu. Khởi tạo mã ban đầu theo yêu cầu bằng script chỉ ghi cấu hình đã hash; các vườn/bản ghi không đổi.
+
+Tài khoản được quyền tạo vườn có thể đổi mã chung trong giao diện. Mỗi lần đổi tạo version mới, vô hiệu hóa các phiên xem cũ. Cookie xem còn tồn tại luôn ưu tiên quyền xem, kể cả khi có phiên admin; cookie hết hạn/thu hồi không tự nâng quyền sang admin. Người xem có thể thoát để dùng tài khoản quản lý. Trình duyệt chờ cả auth hiện hữu và endpoint kiểm tra quyền trước khi dựng cổng vào; lỗi kiểm tra có nút thử lại.
+
+Kiểm tra sau thay đổi: 7 nhóm domain/schema và 12 nhóm service/HTTP với Firestore double đạt. Nhóm mới gồm mọi route ghi bị từ chối kể cả khi có admin, xem ảnh, cookie HttpOnly, mã sai/malformed, mã bắt đầu bằng 0, đổi mã/thu hồi/hết hạn/tampering, chặn cross-site, giới hạn 5 lần/IP/15 phút kể cả request song song. Chrome desktop/mobile/tablet dùng API fixtures đạt toàn bộ luồng cũ và mới: chờ auth và quyền bị trì hoãn, đổi mã, mã sai/đúng, lọc/tải lại khi chỉ xem, không hiện nút ghi, hết hạn/thoát trở lại cổng. Typecheck và lint riêng Farm đạt.
+
+HTTP thật trên Next dev dùng Firestore/Cloudinary hiện hữu xác nhận 2 vườn, dữ liệu vật tư/chăm sóc, 1 thumbnail ảnh và 14 route ghi trả 403 READ_ONLY. Script chỉ tạo phiên xem thử và thu hồi trong finally; không ghi/xóa bản ghi vườn hoặc ảnh. Live smoke chưa đăng nhập/cross-site/noindex/redirect/sitemap cũng đạt. Không kiểm tra việc đổi mã từ tài khoản quản lý live để tránh thay mã người dùng vừa chọn; nghiệp vụ này đã kiểm tra qua HTTP dispatcher thật với Firestore double và thao tác UI fixtures.
+
+Production build của thay đổi auth/mã xem đạt (exit 0); log tại `node_modules/.cache/farm-viewer-build.log`. Chỉ còn các warning có sẵn ở Game/Exam/AuthMenu/Browserslist, không có warning Farm. Đã khôi phục tsconfig sau khi Next thêm include cho thư mục build kiểm tra. Collection Postman hiện có 6 YAML: parse được và assertions JavaScript hợp lệ; vẫn chưa chạy schema lint/collection run do lỗi managed CLI đã ghi ở trên. Không triển khai production từ tác vụ này; chỉ cấu hình mã xem ban đầu trong Firestore theo yêu cầu.

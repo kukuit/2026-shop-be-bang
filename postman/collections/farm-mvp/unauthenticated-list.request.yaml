@@ -1,0 +1,14 @@
+$kind: http-request
+name: Farm list requires a session
+order: 1000
+method: GET
+url: '{{baseUrl}}/api/farm'
+settings:
+  disableCookies: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Missing session returns 401', () => pm.response.to.have.status(401));
+      pm.test('Private response is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));
+      pm.test('No farm data is disclosed', () => pm.expect(pm.response.json().code).to.eql('AUTH_REQUIRED'));

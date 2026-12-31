@@ -1,0 +1,12 @@
+$kind: http-request
+name: Receipt image requires a session
+order: 3000
+method: GET
+url: '{{baseUrl}}/api/farm/probe/images/probe'
+settings:
+  disableCookies: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Receipt image requires session', () => pm.response.to.have.status(401));

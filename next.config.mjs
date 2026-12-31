@@ -11,6 +11,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/farm/:slug',
+        destination: '/farm/:slug/cham-soc',
+        permanent: false,
+      },
+      {
         source: '/demo/chatbot/:path*',
         destination: '/demo/aqua/:path*',
         permanent: true,

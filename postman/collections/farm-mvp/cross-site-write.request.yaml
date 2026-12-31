@@ -1,0 +1,18 @@
+$kind: http-request
+name: Cross-site mutation is rejected
+order: 2000
+method: POST
+url: '{{baseUrl}}/api/farm'
+headers:
+  Origin: 'https://untrusted.example'
+  Content-Type: application/json
+body:
+  type: json
+  content: '{}'
+settings:
+  disableCookies: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Cross-site request returns 403 before any write', () => pm.response.to.have.status(403));
