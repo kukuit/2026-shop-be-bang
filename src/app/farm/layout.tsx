@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { FarmProvider } from '@/modules/farm/components/shared'
+import '@/modules/farm/components/farm.css'
 
 export const metadata: Metadata = {
   title: 'Nhật ký vườn',
@@ -7,5 +9,9 @@ export const metadata: Metadata = {
 }
 
 export default function FarmLayout({ children }: { children: React.ReactNode }) {
-  return <div className="farm-root min-h-[100dvh]">{children}</div>
+  return (
+    <div className="farm-root">
+      <FarmProvider>{children}</FarmProvider>
+    </div>
+  )
 }

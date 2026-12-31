@@ -1,0 +1,14 @@
+$kind: http-request
+name: Farm access gate does not expose private data
+order: 1100
+method: GET
+url: '{{baseUrl}}/api/farm/access'
+settings:
+  disableCookies: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Gate resolves without authentication', () => pm.response.to.have.status(200));
+      pm.test('Unauthenticated gate has no access', () => pm.expect(pm.response.json()).to.deep.eql({access: null}));
+      pm.test('Gate is not cacheable', () => pm.expect(pm.response.headers.get('Cache-Control')).to.include('no-store'));

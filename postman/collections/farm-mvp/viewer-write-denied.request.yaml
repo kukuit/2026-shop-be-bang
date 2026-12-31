@@ -1,0 +1,19 @@
+$kind: http-request
+name: Viewer cannot create a garden
+order: 1200
+method: POST
+url: '{{baseUrl}}/api/farm'
+headers:
+  Cookie: 'be_bang_farm_view={{viewerSession}}'
+  Content-Type: application/json
+body:
+  type: json
+  content: '{}'
+settings:
+  disableCookies: true
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test('Viewer mutation is forbidden', () => pm.response.to.have.status(403));
+      pm.test('Viewer remains read-only', () => pm.expect(pm.response.json().code).to.eql('READ_ONLY'));
